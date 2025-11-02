@@ -1,38 +1,61 @@
-.App {
-  text-align: center;
+body, h1, h2, h3, h4, h5, h6 {font-family: "Montserrat", sans-serif;}
+body {overflow-x: hidden; margin: 0;}
+.w3-row-padding img {margin-bottom: 12px;}
+.w3-sidebar {width: 120px; background: #222;}
+#main {margin-left: 120px;}
+
+/* Hide sidebar on small screens */
+@media only screen and (max-width: 700px) {
+    #main {margin-left: 0;}
+    .w3-sidebar {display: none;}
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Mobile Navbar */
+.mobile-header {
+    display: none;
+    background-color: black;
+    color: white;
+    padding: 10px 15px;
+    align-items: center;
+    justify-content: space-between;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.mobile-header label {
+    font-size: 24px;
+    cursor: pointer;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Hidden checkbox toggle */
+#menu-toggle {
+    display: none;
 }
 
-.App-link {
-  color: #61dafb;
+/* Menu links (hidden by default) */
+.mobile-menu {
+    display: none;
+    background-color: black;
+    text-align: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.mobile-menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-top: 1px solid #333;
+}
+
+.mobile-menu a:hover {
+    background-color: #333;
+}
+
+/* Show mobile header and menu on small screens */
+@media only screen and (max-width: 700px) {
+    .mobile-header {
+        display: flex;
+    }
+
+    #menu-toggle:checked + .mobile-menu {
+        display: block;
+    }
 }
