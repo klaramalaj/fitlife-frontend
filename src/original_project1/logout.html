@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>FitLife | Logout</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body, h1,h2,h3,h4,h5,h6 {font-family: "Montserrat", sans-serif;}
+        body {overflow-x: hidden; margin: 0;}
+        .w3-row-padding img {margin-bottom: 12px;}
+        .w3-sidebar {width: 120px; background: #222;}
+        #main {margin-left: 120px;}
+
+        /* Hide sidebar on small screens */
+        @media only screen and (max-width: 700px) {
+            #main {margin-left: 0;}
+            .w3-sidebar {display: none;}
+        }
+
+        /* Mobile header */
+        .mobile-header {
+            display: none;
+            background-color: black;
+            color: white;
+            padding: 10px 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mobile-header label {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hidden checkbox toggle */
+        #menu-toggle {display: none;}
+
+        /* Collapsible mobile menu */
+        .mobile-menu {
+            display: none;
+            background-color: black;
+            text-align: center;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-top: 1px solid #333;
+        }
+
+        .mobile-menu a:hover {background-color: #333;}
+
+        /* Show header/menu on small screens */
+        @media only screen and (max-width: 700px) {
+            .mobile-header {display: flex;}
+            #menu-toggle:checked + .mobile-menu {display: block;}
+        }
+    </style>
+</head>
+
+<body class="w3-black">
+
+<!-- Sidebar (large screens) -->
+<nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center">
+    <img src="img/mylogo.png" style="width:100%" alt="FitLife Logo">
+    <a href="../../../my2project/src/original_project1/index.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <i class="fa fa-home w3-xxlarge"></i><p>HOME</p>
+    </a>
+    <a href="register.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <i class="fa fa-user-plus w3-xxlarge"></i><p>REGISTER</p>
+    </a>
+    <a href="../../../my2project/src/original_project1/account.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <i class="fa fa-address-card w3-xxlarge"></i><p>ACCOUNT</p>
+    </a>
+    <a href="../../../my2project/src/original_project1/login.html" class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <i class="fa fa-key w3-xxlarge"></i><p>LOGIN</p>
+    </a>
+    <a href="logout.html" class="w3-bar-item w3-button w3-padding-large w3-black">
+        <i class="fa fa-sign-out w3-xxlarge"></i><p>LOGOUT</p>
+    </a>
+</nav>
+
+<!-- Mobile header -->
+<div class="mobile-header w3-hide-large w3-hide-medium">
+    <span>FitLife</span>
+    <label for="menu-toggle">&#9776;</label>
+</div>
+
+<!-- Hidden checkbox for toggle -->
+<input type="checkbox" id="menu-toggle">
+
+<!-- Collapsible mobile menu -->
+<div class="mobile-menu w3-hide-large w3-hide-medium">
+    <a href="../../../my2project/src/original_project1/index.html">HOME</a>
+    <a href="register.html">REGISTER</a>
+    <a href="../../../my2project/src/original_project1/login.html">LOGIN</a>
+    <a href="../../../my2project/src/original_project1/account.html">ACCOUNT</a>
+    <a href="logout.html">LOGOUT</a>
+</div>
+
+<!-- Page Content -->
+<div class="w3-padding-large" id="main">
+
+    <!-- Logout Section -->
+    <div class="w3-content w3-text-grey w3-padding-64">
+        <h2 class="w3-text-light-grey w3-center">Logout</h2>
+        <hr style="max-width:400px; margin:auto;" class="w3-opacity">
+
+        <p class="w3-center w3-large">
+            You have successfully logged out.
+            <br>
+            Every step counts — come back tomorrow stronger!
+            <br>
+            <a href="../../../my2project/src/original_project1/login.html" class="w3-button w3-light-grey w3-margin-top">
+                <i class="fa fa-sign-in"></i> Login Again
+            </a>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w3-content w3-padding-64 w3-text-grey w3-center">
+        <p class="w3-large">Stay connected with FitLife</p>
+
+        <a href="https://www.youtube.com/@dianaconfortifit/featured" target="_blank" class="w3-hover-opacity">
+            <i class="fa fa-youtube w3-xxlarge"></i>
+        </a>
+        <a href="https://www.instagram.com/senada.greca/" target="_blank" class="w3-hover-opacity">
+            <i class="fa fa-instagram w3-xxlarge"></i>
+        </a>
+        <a href="https://rarebody.com.au/" target="_blank" class="w3-hover-opacity">
+            <i class="fa fa-globe w3-xxlarge"></i>
+        </a>
+
+        <p class="w3-medium">&copy; 2025 FitLife. All Rights Reserved.</p>
+    </footer>
+</div>
+
+</body>
+</html>
