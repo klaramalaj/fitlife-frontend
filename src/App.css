@@ -1,53 +1,74 @@
-#main {
-    margin-left: 120px;
-    padding: 64px 16px;
-}
 
-@media only screen and (max-width: 700px) {
-    #main {
-        margin-left: 0;
-    }
-}
 
-/* Sidebar */
-.sidebar a.active {
-    background-color: #111;
-    color: #fff;
-}
-
-.footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
+.main-content {
+    min-height: 100vh;
+    padding-bottom: 120px; /* prevents content from being hidden by footer */
     text-align: center;
-    background-color: black;
-    color: #ccc;
-    padding: 20px 0;
-    font-size: 14px;
-    z-index: 10;
 }
 
-.nav-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
+
+.home-image {
+    display: block;        /* ensures margin auto works */
+    margin: 0 auto;        /* centers horizontally */
+    width: 100%;           /* fills page width */
+    height: auto;          /* keeps proportions */
+    object-fit: cover;     /* crops nicely if container smaller */
+}
+
+
+
+.w3-sidebar {
+    width: 120px;
+    background: #111;
+    position: fixed;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.w3-sidebar a {
+    display: block;
     color: white;
-    padding: 12px 0;
-    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    padding: 16px 0;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-.nav-link:hover {
-    background-color: #333; /* adds a darker shade when hovering */
-    color: #00bfff; /* light blue accent */
-    transform: scale(1.05);
+.w3-sidebar a:hover {
+    background-color: #333;
 }
 
-.nav-link.active {
-    background-color: #222; /* persistent shade for active link */
-    color: #00bfff;
-    border-left: 4px solid #00bfff;
+.w3-sidebar img {
+    width: 100%;
+}
+
+
+h1 {
+    font-size: 48px;
+    margin-top: 60px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: normal;
+    color: #ccc;
+}
+
+
+@media screen and (max-width: 768px) {
+    .w3-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding-bottom: 150px;
+    }
+
 }
 
 

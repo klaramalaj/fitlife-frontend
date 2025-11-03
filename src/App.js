@@ -13,14 +13,14 @@ function App() {
 
     return (
         <Router>
-
-            <Layout isLoggedIn={isLoggedIn} />
             <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/register" element={<Register setIsLoggedIn={setIsLoggedIn} />} />
-                <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
-                <Route path="/account" element={<Account />} />
-                <Route path="/logout" element={<Logout setIsLoggedIn={setIsLoggedIn} />} />
+                <Route path="/" element={<Layout isLoggedIn={isLoggedIn} />}>
+                    <Route index element={<Home />} />
+                    <Route path="register" element={<Register setIsLoggedIn={setIsLoggedIn} />} />
+                    <Route path="login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+                    <Route path="account" element={<Account />} />
+                    <Route path="logout" element={<Logout setIsLoggedIn={setIsLoggedIn} />} />
+                </Route>
             </Routes>
         </Router>
     );

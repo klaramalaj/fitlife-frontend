@@ -5,8 +5,8 @@ function Logout({ setIsLoggedIn }) {
     const navigate = useNavigate();
 
     useEffect(() => {
-        setIsLoggedIn(false); // ✅ Immediately log out
-        navigate("/");        // ✅ Redirect home
+        setIsLoggedIn(false);
+        navigate("/");
     }, [setIsLoggedIn, navigate]);
 
     return (

@@ -48,3 +48,44 @@ img {
         padding-top: 70px; /* space for mobile bar */
     }
 }
+
+.w3-bar-item.w3-button.active {
+    background-color: #333;
+    color: white;
+    opacity: 1;
+}
+
+
+
+footer {
+    position: center;
+    bottom: 0;
+    left: 0;                /* start at left edge */
+    width: 100%;            /* span full width */
+    background-color: black;
+    color: #ccc;
+    text-align: center;
+    padding: 20px 0;
+    z-index: 10;
+    border-top: 1px solid #222;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    margin: 0 10px;
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: white;
+}
+
+footer {
+    font-size: 12px;
+    padding: 15px 0;
+}
