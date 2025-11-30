@@ -6,15 +6,42 @@ function Login({ setIsLoggedIn }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setIsLoggedIn(true); // ✅ Update login state
-        navigate("/");       // ✅ Redirect to home
-    };
+
+        try{
+            const response = await fetch('http://localhost:8080/login', {
+        method: "POST",
+        headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    });
+
+    const status = response.status;
+    const responseJson = await response.json();
+    console.log("responseJson", responseJson);
+
+    if (status === 200) {
+        setIsLoggedIn(true); // Update login state
+        navigate("/");       // Redirect to home
+    } else {
+        alert("Incorrect credentials");
+    }
+
+} catch (e) {
+    alert("Error: ${e.message}");
+        }
+};
 
     return (
         <div className="w3-content w3-text-grey w3-padding-64">
             <h2 className="w3-text-light-grey w3-center">Login</h2>
+
             <form className="w3-container" style={{ maxWidth: "400px", margin: "auto" }} onSubmit={handleSubmit}>
                 <p>
                     <label><i className="fa fa-user"></i> User Name</label>
