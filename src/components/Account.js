@@ -1,6 +1,76 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
+import {setState} from "jest-circus";
 
 function Account() {
+
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const [address1, setAddress1] = useState("");
+    const [address2, setAddress2] = useState("");
+    const [city, setCity] = useState("");
+    const [zip, setZip] = useState("");
+    const [phone, setPhone] = useState("");
+    const [email, setEmail] = useState("");
+
+    useEffect(() => {
+        async function fetchAccount() {
+            try {
+                const response = await fetch("http://localhost:8080/account?user=klara"
+                );
+                const data = await response.json();
+
+                setFirstName(data.firstName || "");
+                setLastName(data.lastName || "");
+                setAddress1(data.address1 || "");
+                setAddress2(data.address2 || "");
+                setCity(data.city || "");
+                setState(data.state || "");
+                setZip(data.zip || "");
+                setPhone(data.phone || "");
+                setEmail(data.email || "");
+
+            } catch (e) {
+                console.log("Error loading account data:", e.message);
+            }
+        }
+
+        fetchAccount();
+    }, []);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+        const response = await fetch("http://localhost:8080/account", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                firstName,
+                lastName,
+                address1,
+                address2,
+                city,
+                state,
+                zip,
+                phone,
+                email
+            })
+        });
+
+        if (response.status === 201) {
+            alert("Account information saved!");
+        } else {
+            alert("Could not save account.");
+        }    
+        
+        } catch (e) {
+            alert(`Error: ${e.message}`);
+        }
+    };
+
     return (
         <div className="w3-padding-large" id="main">
             <div className="w3-content w3-text-grey w3-padding-64">
@@ -14,7 +84,10 @@ function Account() {
                 </p>
 
                 {/* Form */}
-                <form className="w3-container" style={{ maxWidth: "600px", margin: "auto" }}>
+                <form className="w3-container"
+                      style={{ maxWidth: "600px", margin: "auto" }}
+                      onSubmit={handleSubmit}
+                >
                     <p>
                         <label>
                             <i className="fa fa-user"></i> First Name
@@ -23,7 +96,9 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="Enter your first name"
+                            onChange={(e) => setFirstName(e.target.value)}
                             required
+
                         />
                     </p>
                     <p>
@@ -34,6 +109,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="Enter your last name"
+                            onChange={(e) => setLastName(e.target.value)}
                             required
                         />
                     </p>
@@ -46,6 +122,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="Street address"
+                            onChange={(e) => setAddress1(e.target.value)}
                             required
                         />
                     </p>
@@ -58,6 +135,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="Apartment, suite, etc. (optional)"
+                            onChange={(e) => setAddress2(e.target.value)}
                         />
                     </p>
 
@@ -69,6 +147,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="City"
+                            onChange={(e) => setCity(e.target.value)}
                             required
                         />
                     </p>
@@ -77,7 +156,13 @@ function Account() {
                         <label>
                             <i className="fa fa-flag"></i> State
                         </label>
-                        <select className="w3-select w3-padding-16" required defaultValue="">
+                        <select
+                            className="w3-select w3-padding-16"
+                            required defaultValue=""
+                            onChange={(e) => setState(e.target.value)}
+                        >
+
+
                             <option value="" disabled>
                                 Choose your state
                             </option>
@@ -101,6 +186,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="Zip Code"
+                            onChange={(e) => setZip(e.target.value)}
                             required
                         />
                     </p>
@@ -113,6 +199,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="text"
                             placeholder="Phone Number"
+                            onChange={(e) => setPhone(e.target.value)}
                             required
                         />
                     </p>
@@ -125,6 +212,7 @@ function Account() {
                             className="w3-input w3-padding-16"
                             type="email"
                             placeholder="Email Address"
+                            onChange={(e) => setEmail(e.target.value)}
                             required
                         />
                     </p>
