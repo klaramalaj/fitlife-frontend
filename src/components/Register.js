@@ -7,11 +7,37 @@ function Register({ setIsLoggedIn }) {
     const [repeatPassword, setRepeatPassword] = useState("");
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // No validation required — just assume success
-        setIsLoggedIn(true);
-        navigate("/"); // Redirect to Home
+
+        try {
+            const response = await fetch("http://localhost:8080/register", {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password,
+                    repeatPassword: repeatPassword,
+                })
+            });
+
+            const status = response.status;
+            const responseJson = await response.json();
+            console.log("register response", responseJson);
+
+            if (status === 201) {
+                alert("Register successful!");
+                navigate("/login");
+            } else {
+                alert("Registration failed!");
+            }
+
+        } catch (e) {
+            alert(`Error: ${e.message}`);
+        }
     };
 
     return (
