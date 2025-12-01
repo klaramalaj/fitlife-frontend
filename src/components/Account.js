@@ -1,233 +1,204 @@
-import React, {useEffect, useState} from "react";
-import {setState} from "jest-circus";
+import React, { useState, useEffect } from "react";
 
 function Account() {
-
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [address1, setAddress1] = useState("");
     const [address2, setAddress2] = useState("");
     const [city, setCity] = useState("");
+    const [state, setState] = useState("");
     const [zip, setZip] = useState("");
     const [phone, setPhone] = useState("");
     const [email, setEmail] = useState("");
 
+    // ------------------------ GET ACCOUNT DATA WHEN PAGE LOADS ------------------------
     useEffect(() => {
-        async function fetchAccount() {
+        const loadAccountData = async () => {
             try {
-                const response = await fetch("http://localhost:8080/account?user=klara"
-                );
+                const response = await fetch("http://localhost:8080/account?username=testUser");
                 const data = await response.json();
 
+                console.log("GET account response:", data);
+
+                // Put dummy data into form fields
+                setEmail(data.email || "");
                 setFirstName(data.firstName || "");
                 setLastName(data.lastName || "");
-                setAddress1(data.address1 || "");
-                setAddress2(data.address2 || "");
-                setCity(data.city || "");
-                setState(data.state || "");
-                setZip(data.zip || "");
-                setPhone(data.phone || "");
-                setEmail(data.email || "");
-
             } catch (e) {
-                console.log("Error loading account data:", e.message);
+                alert(`Error loading account: ${e.message}`);
             }
-        }
+        };
 
-        fetchAccount();
+        loadAccountData();
     }, []);
 
+    // ------------------------ HANDLE SUBMIT (POST to /account) ------------------------
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
-        const response = await fetch("http://localhost:8080/account", {
-            method: "POST",
-            headers: {
-                "Accept": "application/json",
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                firstName,
-                lastName,
-                address1,
-                address2,
-                city,
-                state,
-                zip,
-                phone,
-                email
-            })
-        });
+            const response = await fetch("http://localhost:8080/account", {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    firstName,
+                    lastName,
+                    address1,
+                    address2,
+                    city,
+                    state,
+                    zip,
+                    phone,
+                    email
+                })
+            });
 
-        if (response.status === 201) {
-            alert("Account information saved!");
-        } else {
-            alert("Could not save account.");
-        }    
-        
+            const status = response.status;
+            const responseJson = await response.json();
+            console.log("POST account response:", responseJson);
+
+            if (status === 201) {
+                alert("Account information updated!");
+            } else {
+                alert("Account update failed");
+            }
+
         } catch (e) {
             alert(`Error: ${e.message}`);
         }
     };
 
+    // ------------------------ UI ------------------------
     return (
         <div className="w3-padding-large" id="main">
             <div className="w3-content w3-text-grey w3-padding-64">
-                {/* Title */}
                 <h2 className="w3-text-light-grey w3-center">Account Information</h2>
                 <hr style={{ width: "600px", margin: "auto" }} className="w3-opacity" />
 
-                {/* Intro text */}
                 <p className="w3-center w3-large">
                     Please complete your account details below.
                 </p>
 
-                {/* Form */}
-                <form className="w3-container"
-                      style={{ maxWidth: "600px", margin: "auto" }}
-                      onSubmit={handleSubmit}
+                <form
+                    className="w3-container"
+                    style={{ maxWidth: "600px", margin: "auto" }}
+                    onSubmit={handleSubmit}
                 >
                     <p>
-                        <label>
-                            <i className="fa fa-user"></i> First Name
-                        </label>
+                        <label><i className="fa fa-user"></i> First Name</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="Enter your first name"
+                            value={firstName}
                             onChange={(e) => setFirstName(e.target.value)}
                             required
-
                         />
                     </p>
+
                     <p>
-                        <label>
-                            <i className="fa fa-user"></i> Last Name
-                        </label>
+                        <label><i className="fa fa-user"></i> Last Name</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="Enter your last name"
+                            value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
                             required
                         />
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-home"></i> Address Line 1
-                        </label>
+                        <label><i className="fa fa-home"></i> Address Line 1</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="Street address"
+                            value={address1}
                             onChange={(e) => setAddress1(e.target.value)}
                             required
                         />
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-home"></i> Address Line 2
-                        </label>
+                        <label><i className="fa fa-home"></i> Address Line 2</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="Apartment, suite, etc. (optional)"
+                            value={address2}
                             onChange={(e) => setAddress2(e.target.value)}
                         />
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-building"></i> City
-                        </label>
+                        <label><i className="fa fa-building"></i> City</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="City"
+                            value={city}
                             onChange={(e) => setCity(e.target.value)}
                             required
                         />
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-flag"></i> State
-                        </label>
+                        <label><i className="fa fa-flag"></i> State</label>
                         <select
                             className="w3-select w3-padding-16"
-                            required defaultValue=""
+                            required
+                            value={state}
                             onChange={(e) => setState(e.target.value)}
                         >
-
-
-                            <option value="" disabled>
-                                Choose your state
-                            </option>
+                            <option value="" disabled>Choose your state</option>
                             {[
                                 "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS",
                                 "KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC",
-                                "ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY",
-                            ].map((state) => (
-                                <option key={state} value={state}>
-                                    {state}
-                                </option>
+                                "ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"
+                            ].map((s) => (
+                                <option key={s} value={s}>{s}</option>
                             ))}
                         </select>
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-envelope"></i> Zip Code
-                        </label>
+                        <label><i className="fa fa-envelope"></i> Zip Code</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="Zip Code"
+                            value={zip}
                             onChange={(e) => setZip(e.target.value)}
                             required
                         />
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-phone"></i> Phone Number
-                        </label>
+                        <label><i className="fa fa-phone"></i> Phone Number</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="text"
-                            placeholder="Phone Number"
+                            value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             required
                         />
                     </p>
 
                     <p>
-                        <label>
-                            <i className="fa fa-envelope"></i> Email
-                        </label>
+                        <label><i className="fa fa-envelope"></i> Email</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="email"
-                            placeholder="Email Address"
+                            value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
                         />
                     </p>
 
                     <p className="w3-center">
-                        <button
-                            className="w3-button w3-light-grey w3-padding-large"
-                            type="submit"
-                        >
+                        <button className="w3-button w3-light-grey w3-padding-large" type="submit">
                             Submit
                         </button>
-                        <button
-                            className="w3-button w3-light-grey w3-padding-large"
-                            type="reset"
-                        >
+
+                        <button className="w3-button w3-light-grey w3-padding-large" type="reset" style={{ marginLeft: "10px" }}>
                             Reset
                         </button>
                     </p>
