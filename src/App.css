@@ -1,82 +1,126 @@
+/* General Layout */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    background-color: black;
+    color: white;
+    overflow-x: hidden;
+}
 
-
+/* Main content container */
 .main-content {
-    min-height: 100vh;
+    min-height: 100vh; /* ensures full screen height */
     padding-bottom: 120px; /* prevents content from being hidden by footer */
     text-align: center;
-    align-items: center;
-    justify-content: center;
 }
 
+/* Home image styling */
+.home-image {
+    display: block;       /* ensures margin auto works */
+    margin: 0 auto;       /* centers horizontally */
+    width: 100%;          /* fills width of container */
+    height: auto;         /* keeps proportions */
+    object-fit: cover;    /* crops nicely if container smaller */
+}
+
+/* Sidebar (desktop view) */
+.w3-sidebar {
+    width: 120px;
+    background: #222;
+}
+
+/* Main section offset (for sidebar) */
 #main {
-    margin-left: 120px;              /* push content beside sidebar */
-    display: flex;                   /* center contents */
-    flex-direction: column;
-    align-items: center;             /* horizontal centering */
-    text-align: center;              /* center text/forms */
-    min-height: 100vh;               /* keep full height */
-    box-sizing: border-box;
+    margin-left: 120px;
 }
 
+/* Sidebar images */
+.w3-row-padding img {
+    margin-bottom: 12px;
+}
 
-@media screen and (max-width: 768px) {
+/* Hide sidebar on smaller screens */
+@media only screen and (max-width: 700px) {
     #main {
-        margin-left: 0 !important;
-        padding-top: 70px;
+        margin-left: 0; /* remove offset */
+    }
+    .w3-sidebar {
+        display: none; /* hide sidebar */
     }
 }
 
-.home-image {
-    display: block;        /* ensures margin auto works */
-    margin: 0 auto;        /* centers horizontally */
-    width: 100%;           /* fills page width */
-    height: auto;          /* keeps proportions */
-    object-fit: cover;     /* crops nicely if container smaller */
+.mobile-header {
+    display: none;
+    background-color: black;
+    color: white;
+    padding: 10px 15px;
+    align-items: center;
+    justify-content: space-between;
 }
 
+/* Hamburger label */
+.mobile-header label {
+    font-size: 24px;
+    cursor: pointer;
+}
 
+/* Hidden checkbox for toggle */
+#menu-toggle {
+    display: none;
+}
 
-.w3-sidebar {
-    width: 120px;
-    background: #111;
-    position: fixed;
-    height: 100%;
-    top: 0;
-    left: 0;
-    overflow-x: hidden;
+/* Mobile menu container */
+.mobile-menu {
+    display: none;
+    background-color: black;
     text-align: center;
 }
 
-.w3-sidebar a {
+/* Mobile links */
+.mobile-menu a {
     display: block;
     color: white;
-    padding: 16px 0;
     text-decoration: none;
-    transition: 0.3s;
+    padding: 10px;
+    border-top: 1px solid #333;
 }
 
-.w3-sidebar a:hover {
-    background-color: #333;
-}
-
-.w3-sidebar img {
-    width: 100%;
-}
-
-
-h1 {
-    font-size: 48px;
-    margin-top: 60px;
-}
-
-h2 {
-    font-size: 22px;
-    font-weight: normal;
-    color: #ccc;
-}
-
-    .main-content {
-        margin-left: 0;
-        padding-bottom: 150px;
+/* Show mobile header + menu when small */
+@media only screen and (max-width: 700px) {
+    .mobile-header {
+        display: flex;
     }
+    #menu-toggle:checked + .mobile-menu {
+        display: block;
+    }
+}
 
+/* ===== Footer ===== */
+footer {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    color: #ccc;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #222;
+    z-index: 10;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    margin: 0 10px;
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: white;
+}
