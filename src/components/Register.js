@@ -45,6 +45,12 @@ function Register({ setIsLoggedIn }) {
         }
     };
 
+    const handleReset = () => {
+        setUsername("");
+        setPassword("");
+        setRepeatPassword("");
+    };
+
     return (
         <div className="w3-content w3-text-grey w3-padding-64">
             <h2 className="w3-text-light-grey w3-center">Registration</h2>
@@ -98,8 +104,9 @@ function Register({ setIsLoggedIn }) {
 
                     <button
                         className="w3-button w3-light-grey w3-padding-large"
-                        type="reset"
+                        type="button"
                         style={{ marginLeft: "10px" }}
+                        onClick={handleReset}
                     >
                         Reset
                     </button>

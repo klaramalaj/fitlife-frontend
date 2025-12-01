@@ -21,7 +21,6 @@ function Account() {
                 console.log("GET account response:", data);
 
                 // Put dummy data into form fields
-                setEmail(data.email || "");
                 setFirstName(data.firstName || "");
                 setLastName(data.lastName || "");
             } catch (e) {
@@ -70,7 +69,18 @@ function Account() {
             alert(`Error: ${e.message}`);
         }
     };
-
+    // ------------------------ HANDLE RESET ------------------------
+    const handleReset = () => {
+        setFirstName("");
+        setLastName("");
+        setAddress1("");
+        setAddress2("");
+        setCity("");
+        setState("");
+        setZip("");
+        setPhone("");
+        setEmail("");
+    };
     // ------------------------ UI ------------------------
     return (
         <div className="w3-padding-large" id="main">
@@ -198,9 +208,14 @@ function Account() {
                             Submit
                         </button>
 
-                        <button className="w3-button w3-light-grey w3-padding-large" type="reset" style={{ marginLeft: "10px" }}>
+                        <button
+                            type="button"
+                            className="w3-button w3-light-grey w3-padding-large"
+                            onClick={handleReset}
+                        >
                             Reset
                         </button>
+
                     </p>
                 </form>
             </div>
