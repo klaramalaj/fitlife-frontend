@@ -34,7 +34,7 @@ function Login({ setIsLoggedIn }) {
     }
 
 } catch (e) {
-    alert('Error: ${e.message}');
+    alert("Error: ${e.message}");
         }
 };
 
