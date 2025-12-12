@@ -10,16 +10,48 @@ import Logout from "./components/Logout";
 function App() {
 
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [userId, setUserId] = useState(null); // 🔥 REQUIRED
 
     return (
         <Router>
             <Routes>
                 <Route path="/" element={<Layout isLoggedIn={isLoggedIn} />}>
                     <Route index element={<Home />} />
-                    <Route path="register" element={<Register setIsLoggedIn={setIsLoggedIn} />} />
-                    <Route path="login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
-                    <Route path="account" element={<Account />} />
-                    <Route path="logout" element={<Logout setIsLoggedIn={setIsLoggedIn} />} />
+
+                    <Route
+                        path="login"
+                        element={
+                            <Login
+                                setIsLoggedIn={setIsLoggedIn}
+                                setUserId={setUserId}
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="register"
+                        element={
+                            <Register
+                                setIsLoggedIn={setIsLoggedIn}
+                                setUserId={setUserId}
+                            />
+                        }
+                    />
+
+                    <Route
+                        path="account"
+                        element={<Account userId={userId} />}
+                    />
+
+                    <Route
+                        path="logout"
+                        element={
+                            <Logout
+                                setIsLoggedIn={setIsLoggedIn}
+                                setUserId={setUserId}
+                            />
+                        }
+                    />
                 </Route>
             </Routes>
         </Router>

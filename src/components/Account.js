@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 
-function Account() {
+function Account({ userId }) {
+
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [address1, setAddress1] = useState("");
@@ -11,66 +12,8 @@ function Account() {
     const [phone, setPhone] = useState("");
     const [email, setEmail] = useState("");
 
-    // ------------------------ GET ACCOUNT DATA WHEN PAGE LOADS ------------------------
-    useEffect(() => {
-        const loadAccountData = async () => {
-            try {
-                const response = await fetch("http://localhost:8080/account?username=testUser");
-                const data = await response.json();
-
-                console.log("GET account response:", data);
-
-                // Put dummy data into form fields
-                setFirstName(data.firstName || "");
-                setLastName(data.lastName || "");
-            } catch (e) {
-                alert(`Error loading account: ${e.message}`);
-            }
-        };
-
-        loadAccountData();
-    }, []);
-
-    // ------------------------ HANDLE SUBMIT (POST to /account) ------------------------
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        try {
-            const response = await fetch("http://localhost:8080/account", {
-                method: "POST",
-                headers: {
-                    "Accept": "application/json",
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    firstName,
-                    lastName,
-                    address1,
-                    address2,
-                    city,
-                    state,
-                    zip,
-                    phone,
-                    email
-                })
-            });
-
-            const status = response.status;
-            const responseJson = await response.json();
-            console.log("POST account response:", responseJson);
-
-            if (status === 201) {
-                alert("Account information updated!");
-            } else {
-                alert("Account update failed");
-            }
-
-        } catch (e) {
-            alert(`Error: ${e.message}`);
-        }
-    };
-    // ------------------------ HANDLE RESET ------------------------
-    const handleReset = () => {
+    // ------------------------ RESET FORM ------------------------
+    const resetForm = () => {
         setFirstName("");
         setLastName("");
         setAddress1("");
@@ -81,6 +24,74 @@ function Account() {
         setPhone("");
         setEmail("");
     };
+
+    // ------------------------ GET ACCOUNT DATA ------------------------
+    useEffect(() => {
+        if (!userId) return;
+
+        const loadAccountData = async () => {
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/account?userId=${userId}`
+                );
+
+                if (response.status === 200) {
+                    const data = await response.json();
+                    setFirstName(data.firstName || "");
+                    setLastName(data.lastName || "");
+                    setAddress1(data.address1 || "");
+                    setAddress2(data.address2 || "");
+                    setCity(data.city || "");
+                    setState(data.state || "");
+                    setZip(data.zipCode || "");
+                    setPhone(data.phoneNumber || "");
+                    setEmail(data.email || "");
+                }
+                else if (response.status === 204) {
+                    resetForm();
+                }
+
+            } catch (e) {
+                alert(`Error loading account: ${e.message}`);
+            }
+        };
+
+        loadAccountData();
+    }, [userId]);
+
+    // ------------------------ POST ACCOUNT DATA ------------------------
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await fetch("http://localhost:8080/account", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    userId,
+                    firstName,
+                    lastName,
+                    address1,
+                    address2,
+                    city,
+                    state,
+                    zipCode: zip,
+                    phoneNumber: phone,
+                    email
+                })
+            });
+
+            if (response.status === 200 || response.status === 201) {
+                alert("Account saved successfully!");
+            }
+
+        } catch (e) {
+            alert(`Error: ${e.message}`);
+        }
+    };
+
     // ------------------------ UI ------------------------
     return (
         <div className="w3-padding-large" id="main">
@@ -98,10 +109,9 @@ function Account() {
                     onSubmit={handleSubmit}
                 >
                     <p>
-                        <label><i className="fa fa-user"></i> First Name</label>
+                        <label>First Name</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={firstName}
                             onChange={(e) => setFirstName(e.target.value)}
                             required
@@ -109,10 +119,9 @@ function Account() {
                     </p>
 
                     <p>
-                        <label><i className="fa fa-user"></i> Last Name</label>
+                        <label>Last Name</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
                             required
@@ -120,10 +129,9 @@ function Account() {
                     </p>
 
                     <p>
-                        <label><i className="fa fa-home"></i> Address Line 1</label>
+                        <label>Address Line 1</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={address1}
                             onChange={(e) => setAddress1(e.target.value)}
                             required
@@ -131,28 +139,27 @@ function Account() {
                     </p>
 
                     <p>
-                        <label><i className="fa fa-home"></i> Address Line 2</label>
+                        <label>Address Line 2</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={address2}
                             onChange={(e) => setAddress2(e.target.value)}
                         />
                     </p>
 
                     <p>
-                        <label><i className="fa fa-building"></i> City</label>
+                        <label>City</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={city}
                             onChange={(e) => setCity(e.target.value)}
                             required
                         />
                     </p>
 
+                    {/* ✅ RESTORED ORIGINAL STATE DROPDOWN */}
                     <p>
-                        <label><i className="fa fa-flag"></i> State</label>
+                        <label>State</label>
                         <select
                             className="w3-select w3-padding-16"
                             required
@@ -171,10 +178,9 @@ function Account() {
                     </p>
 
                     <p>
-                        <label><i className="fa fa-envelope"></i> Zip Code</label>
+                        <label>Zip Code</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={zip}
                             onChange={(e) => setZip(e.target.value)}
                             required
@@ -182,10 +188,9 @@ function Account() {
                     </p>
 
                     <p>
-                        <label><i className="fa fa-phone"></i> Phone Number</label>
+                        <label>Phone Number</label>
                         <input
                             className="w3-input w3-padding-16"
-                            type="text"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             required
@@ -193,7 +198,7 @@ function Account() {
                     </p>
 
                     <p>
-                        <label><i className="fa fa-envelope"></i> Email</label>
+                        <label>Email</label>
                         <input
                             className="w3-input w3-padding-16"
                             type="email"
@@ -204,18 +209,21 @@ function Account() {
                     </p>
 
                     <p className="w3-center">
-                        <button className="w3-button w3-light-grey w3-padding-large" type="submit">
-                            Submit
+                        <button
+                            className="w3-button w3-light-grey w3-padding-large"
+                            type="submit"
+                        >
+                            Save Account
                         </button>
 
                         <button
                             type="button"
                             className="w3-button w3-light-grey w3-padding-large"
-                            onClick={handleReset}
+                            style={{ marginLeft: "10px" }}
+                            onClick={resetForm}
                         >
                             Reset
                         </button>
-
                     </p>
                 </form>
             </div>
